@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "modelo_supervisado": "Clasificador Gaussiano Bayesiano (NumPy/Pandas)",
+    "accuracy_validacion_sintetica": 0.9667,
+    "registros_sinteticos": 120,
+    "modelo_no_supervisado": "K-Means (k=3, estandarización Z-score)",
+    "nota_etica": "Resultados generados con datos sintéticos didácticos. No representan preferencias de clientes reales."
+  },
+  "clusters": {
+    "aoe": {
+      "cluster_id": 1,
+      "cluster_nombre": "Estrategas y Clásicos de Gestión",
+      "similares_ids": [
+        "aom",
+        "aomt",
+        "nfs-underground-2",
+        "nfs-most-wanted"
+      ]
+    },
+    "aom": {
+      "cluster_id": 1,
+      "cluster_nombre": "Estrategas y Clásicos de Gestión",
+      "similares_ids": [
+        "aoe",
+        "aomt",
+        "nfs-underground-2",
+        "nfs-most-wanted"
+      ]
+    },
+    "aomt": {
+      "cluster_id": 1,
+      "cluster_nombre": "Estrategas y Clásicos de Gestión",
+      "similares_ids": [
+        "aoe",
+        "aom",
+        "nfs-underground",
+        "nfs-underground-2"
+      ]
+    },
+    "nfs-underground": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "nfs-most-wanted",
+        "nfs-underground-2",
+        "prototype",
+        "nfs-2015"
+      ]
+    },
+    "nfs-underground-2": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "nfs-most-wanted",
+        "nfs-underground",
+        "prototype",
+        "nfs-2015"
+      ]
+    },
+    "nfs-most-wanted": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "nfs-underground-2",
+        "nfs-underground",
+        "nfs-2015",
+        "prototype"
+      ]
+    },
+    "nfs-2015": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "nfs-payback",
+        "nfs-most-wanted",
+        "halo-reach",
+        "prototype"
+      ]
+    },
+    "nfs-payback": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "nfs-2015",
+        "nfs-heat",
+        "halo-reach",
+        "nfs-most-wanted"
+      ]
+    },
+    "nfs-heat": {
+      "cluster_id": 2,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "nfs-payback",
+        "nfs-2015",
+        "halo-reach",
+        "nfs-most-wanted"
+      ]
+    },
+    "halo-reach": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "prototype",
+        "nfs-2015",
+        "nfs-payback",
+        "nfs-most-wanted"
+      ]
+    },
+    "prototype": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "halo-reach",
+        "nfs-most-wanted",
+        "nfs-underground",
+        "nfs-underground-2"
+      ]
+    },
+    "hollow-knight": {
+      "cluster_id": 0,
+      "cluster_nombre": "Adrenalina Urbana y Conducción",
+      "similares_ids": [
+        "aom",
+        "nfs-payback",
+        "nfs-underground-2",
+        "nfs-most-wanted"
+      ]
+    }
+  },
+  "perfiles": [
+    {
+      "id": "estratega_clasico",
+      "nombre": "Perfil 1: Estratega Clásico (Presupuesto hasta $8.500 CLP)",
+      "entrada": {
+        "preferencia_genero_cod": 0,
+        "presupuesto_clp": 8500,
+        "ritmo_preferido": 2,
+        "prefiere_clasico": 1
+      },
+      "categoria_predicha_rf": "Estrategia y Clásicos RTS",
+      "probabilidades_rf": {
+        "Acción, Sci-Fi e Indie": 0.0,
+        "Carreras y Conducción": 0.0,
+        "Estrategia y Clásicos RTS": 1.0
+      },
+      "recomendados_ids": [
+        "aoe",
+        "aom",
+        "aomt",
+        "hollow-knight",
+        "nfs-underground"
+      ]
+    },
+    {
+      "id": "piloto_adrenalina",
+      "nombre": "Perfil 2: Piloto Urbano (Carreras y Tuning, hasta $15.000 CLP)",
+      "entrada": {
+        "preferencia_genero_cod": 1,
+        "presupuesto_clp": 15000,
+        "ritmo_preferido": 3,
+        "prefiere_clasico": 0
+      },
+      "categoria_predicha_rf": "Carreras y Conducción",
+      "probabilidades_rf": {
+        "Acción, Sci-Fi e Indie": 0.0,
+        "Carreras y Conducción": 1.0,
+        "Estrategia y Clásicos RTS": 0.0
+      },
+      "recomendados_ids": [
+        "nfs-underground",
+        "nfs-underground-2",
+        "nfs-most-wanted",
+        "nfs-2015",
+        "nfs-payback"
+      ]
+    },
+    {
+      "id": "explorador_accion",
+      "nombre": "Perfil 3: Acción, Sci-Fi e Indie (Hasta $10.000 CLP)",
+      "entrada": {
+        "preferencia_genero_cod": 2,
+        "presupuesto_clp": 10000,
+        "ritmo_preferido": 3,
+        "prefiere_clasico": 0
+      },
+      "categoria_predicha_rf": "Acción, Sci-Fi e Indie",
+      "probabilidades_rf": {
+        "Acción, Sci-Fi e Indie": 1.0,
+        "Carreras y Conducción": 0.0,
+        "Estrategia y Clásicos RTS": 0.0
+      },
+      "recomendados_ids": [
+        "halo-reach",
+        "prototype",
+        "hollow-knight",
+        "nfs-underground",
+        "nfs-underground-2"
+      ]
+    }
+  ]
+}

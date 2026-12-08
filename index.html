@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ValPlays — Tienda Gamer de Claves Digitales PC (CLP)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="ab-version-b">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de Control Académico / Prueba A/B -->
+  <div class="eval-bar" role="region" aria-label="Control de demostración y prueba A/B">
+    <div class="container eval-bar-inner">
+      <span class="eval-badge">Entorno de demostración · Datos ficticios · Sin cobros reales</span>
+      <div class="ab-controls">
+        <span class="ab-label">Prueba A/B (Botón de compra):</span>
+        <button type="button" id="btn-ab-a" class="ab-btn" aria-pressed="false">Versión A (Naranjo Neón)</button>
+        <button type="button" id="btn-ab-b" class="ab-btn active" aria-pressed="true">Versión B (Verde Neón)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header y Navegación -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="ValPlays Tienda Gamer - Ir al inicio">
+        <img src="assets/logo.jpg" alt="Logo de ValPlays Tienda Gamer" class="brand-logo" width="48" height="48">
+        <div class="brand-text">
+          <span class="brand-name">ValPlays</span>
+          <span class="brand-sub">Tienda Gamer · Concepción, Chile</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#recomendador">Recomendador IA</a>
+        <a href="#pedidos-guardados">Mis Pedidos</a>
+        <a href="#soporte">Soporte y Políticas</a>
+      </nav>
+
+      <button type="button" id="open-cart-btn" class="cart-toggle-btn" aria-label="Abrir carrito de compras">
+        <span aria-hidden="true">🛒</span>
+        <span>Carrito</span>
+        <span id="cart-count-badge" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- F01 Inicio: Marca, Propuesta de Valor y Acción Principal -->
+    <section id="inicio" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-kicker">Concepción (Bío-Bío, Chile) · Claves Digitales PC</p>
+          <h1>Juega tus clásicos y favoritos en PC pagando directo en pesos chilenos</h1>
+          <p class="hero-lead">
+            En <strong>ValPlays</strong> compras claves digitales verificadas para Steam y EA App en
+            <strong>CLP transparentes</strong>, sin comisiones internacionales ni esperas de despacho físico.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-primary hero-cta">Explorar catálogo (12 juegos)</a>
+            <a href="#recomendador" class="btn-secondary">Probar recomendador IA</a>
+          </div>
+          <ul class="hero-trust-list" aria-label="Beneficios principales">
+            <li>Precios finales en CLP</li>
+            <li>Entrega Digital Estándar o Deluxe</li>
+            <li>Condiciones claras antes de pagar</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/logo.jpg" alt="Emblema oficial ValPlays Tienda Gamer" class="hero-logo-card" width="280" height="280">
+        </div>
+      </div>
+    </section>
+
+    <!-- F02 & F03 Catálogo, Búsqueda y Filtros -->
+    <section id="catalogo" class="section-block" aria-labelledby="catalogo-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="catalogo-heading">Catálogo de Claves Digitales</h2>
+            <p class="section-desc">12 títulos en 3 categorías (máximo 6 unidades por juego). Haz clic en <strong>Ver ficha y condiciones</strong> para leer la descripción completa.</p>
+          </div>
+          <span id="results-counter" class="results-counter" aria-live="polite">Mostrando 12 de 12 juegos</span>
+        </div>
+
+        <form id="filter-form" class="filter-bar" role="search" onsubmit="return false;">
+          <div class="filter-group filter-search">
+            <label for="search-input">Buscar juego o plataforma</label>
+            <input type="search" id="search-input" placeholder="Ej: Need for Speed, Steam, Hollow..." autocomplete="off">
+          </div>
+
+          <div class="filter-group">
+            <label for="category-select">Categoría</label>
+            <select id="category-select">
+              <option value="todas">Todas las categorías (12)</option>
+              <option value="Estrategia y Clásicos RTS">Estrategia y Clásicos RTS (3)</option>
+              <option value="Carreras y Conducción">Carreras y Conducción (6)</option>
+              <option value="Acción, Sci-Fi e Indie">Acción, Sci-Fi e Indie (3)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="price-select">Ordenar por precio</label>
+            <select id="price-select">
+              <option value="default">Orden por defecto</option>
+              <option value="asc">Menor a mayor precio</option>
+              <option value="desc">Mayor a menor precio</option>
+            </select>
+          </div>
+
+          <div class="filter-group filter-reset-wrap">
+            <button type="button" id="reset-filters-btn" class="btn-secondary">Limpiar</button>
+          </div>
+        </form>
+
+        <!-- Estado vacío cuando no hay coincidencias -->
+        <div id="empty-catalog-state" class="empty-state hidden" role="status">
+          <h3>No encontramos juegos con esos filtros</h3>
+          <p>Prueba borrando el texto de búsqueda o seleccionando "Todas las categorías".</p>
+          <button type="button" id="empty-reset-btn" class="btn-secondary">Mostrar todos los juegos</button>
+        </div>
+
+        <!-- Grilla de productos (2 columnas en móvil, 3-4 en escritorio) -->
+        <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Recomendador Inteligente con IA/ML -->
+    <section id="recomendador" class="section-block section-alt" aria-labelledby="rec-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="rec-heading">Recomendador Inteligente (Machine Learning)</h2>
+            <p class="section-desc">
+              Conectado a la salida real de nuestro modelo <strong>Supervisado (Clasificador Gaussiano)</strong> y
+              <strong>No Supervisado (K-Means, 3 clústeres)</strong> entrenados con datos sintéticos didácticos.
+            </p>
+          </div>
+        </div>
+
+        <div class="ml-panel">
+          <div class="ml-controls">
+            <label for="profile-select">Selecciona un perfil de jugador para probar el modelo:</label>
+            <select id="profile-select"></select>
+            <div id="ml-model-meta" class="ml-meta-box"></div>
+          </div>
+
+          <div id="ml-stock-warning" class="info-banner hidden" role="status"></div>
+          <div id="ml-recommendations-grid" class="rec-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F08 Consulta de Pedidos Guardados (Persistencia Local) -->
+    <section id="pedidos-guardados" class="section-block" aria-labelledby="orders-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="orders-heading">Mis Pedidos de Prueba Guardados</h2>
+            <p class="section-desc">
+              Los pedidos simulados se conservan en tu navegador (<code>localStorage</code>) para que puedas recargar la página y verificar ítems, cantidades, modalidad, método de pago y total. No apto para datos reales.
+            </p>
+          </div>
+          <button type="button" id="clear-orders-btn" class="btn-ghost-danger">Borrar historial de prueba</button>
+        </div>
+
+        <div id="orders-list" class="orders-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Sección 3.3 & 3.4: Soporte y Consultas Generales, Modalidades, Ubicación y Normativa -->
+    <section id="soporte" class="section-block section-alt" aria-labelledby="soporte-heading">
+      <div class="container postventa-grid">
+        <div class="policy-card">
+          <h2 id="soporte-heading">Modalidades de Entrega, Cambios y Normativa</h2>
+          <h3>Modalidades de entrega digital</h3>
+          <ul class="policy-list">
+            <li><strong>Digital Estándar ($0 CLP):</strong> Entrega directa de la clave digital de prueba en pantalla.</li>
+            <li><strong>Digital Deluxe ($1.990 CLP):</strong> Incluye soporte prioritario 24/7 durante 7 días y guía de activación para Steam / EA App.</li>
+          </ul>
+
+          <h3>Política de cambios, cancelación y garantía</h3>
+          <p>
+            Conforme a la <strong>Ley N° 19.496</strong> sobre Protección de los Derechos de los Consumidores, al tratarse de bienes digitales (claves de un solo uso), no aplica el derecho a retracto una vez visualizado o revelado el código. Garantizamos reposición sin costo dentro de 48 horas si una clave presenta error de origen comprobable.
+          </p>
+
+          <h3>Protección de datos y seguridad</h3>
+          <p>
+            Este prototipo académico opera exclusivamente con <strong>datos ficticios</strong> en memoria local del navegador. Cumple de forma informativa con los principios de licitud, finalidad y minimización de la <strong>Ley N° 21.719</strong> (vigente en Chile desde el 1 de diciembre de 2026).
+          </p>
+        </div>
+
+        <div class="help-card">
+          <h2>Soporte y Consultas Generales</h2>
+          <p class="section-desc">
+            Si tienes dudas sobre activación, compatibilidad en PC o el estado de tu pedido de prueba, escríbenos a nuestro correo oficial de demostración:
+          </p>
+
+          <div class="support-contact-box">
+            <div class="support-row">
+              <span class="support-label">Correo de soporte (ficticio):</span>
+              <a href="mailto:ValPlaysSupport@gmail.com" class="support-email-link">ValPlaysSupport@gmail.com</a>
+            </div>
+            <div class="support-row">
+              <span class="support-label">Ubicación de la tienda:</span>
+              <strong>Concepción (Bío-Bío, Chile)</strong>
+            </div>
+            <div class="support-row">
+              <span class="support-label">Cobertura Digital Deluxe:</span>
+              <span>Soporte 24/7 durante 7 días posteriores a la compra.</span>
+            </div>
+          </div>
+
+          <h3>Qué incluir en tu correo de consulta</h3>
+          <ul class="policy-list">
+            <li>Número de pedido de prueba (ej. <code>VP-2026-XXXX</code>).</li>
+            <li>Nombre del juego y plataforma de activación (Steam o EA App).</li>
+            <li>Descripción breve del inconveniente o consulta.</li>
+          </ul>
+          <p class="support-note">
+            <em>Nota académica: ValPlaysSupport@gmail.com es un correo ficticio para efectos de esta evaluación y no procesa tickets reales.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ValPlays — Tienda Gamer</strong> · Ubicación: Concepción (Bío-Bío, Chile) · Proyecto Académico Evaluación 3 E-Commerce (INACAP, Diciembre 2026).
+      </div>
+      <div class="footer-legal">
+        Soporte ficticio: ValPlaysSupport@gmail.com · Precios en CLP · Simulador sin cobros reales · Ley 19.496 y Ley 21.719.
+      </div>
+    </div>
+  </footer>
+
+  <!-- F04 Modal de Ficha de Producto -->
+  <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" id="close-product-modal" class="modal-close" aria-label="Cerrar ficha de producto">✕</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- F05, F06, F07, F08 Drawer de Carrito y Checkout -->
+  <aside id="cart-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="cart-drawer-title">Tu Carrito y Checkout</h2>
+        <button type="button" id="close-cart-btn" class="modal-close" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cart-status-msg" class="form-feedback" role="status" aria-live="polite"></div>
+
+        <!-- Lista de ítems en carrito -->
+        <div id="cart-items-container"></div>
+
+        <!-- F06 Totales separados y Modalidad (sin tiempos) -->
+        <div id="cart-totals-box" class="totals-box hidden">
+          <div class="form-field">
+            <label for="delivery-select">Modalidad de entrega</label>
+            <select id="delivery-select">
+              <option value="estandar" data-cost="0">Digital Estándar ($0 CLP)</option>
+              <option value="deluxe" data-cost="1990">Digital Deluxe ($1.990 CLP · Soporte 24/7 por 7 días)</option>
+            </select>
+          </div>
+
+          <div class="total-row">
+            <span>Subtotal productos:</span>
+            <strong id="summary-subtotal">$0 CLP</strong>
+          </div>
+          <div class="total-row">
+            <span>Costo de entrega / modalidad:</span>
+            <strong id="summary-shipping">$0 CLP</strong>
+          </div>
+          <div class="total-row total-final">
+            <span>Total a simular:</span>
+            <strong id="summary-total">$0 CLP</strong>
+          </div>
+        </div>
+
+        <!-- F07 Formulario de Checkout con selección de pago simulado -->
+        <form id="checkout-form" class="checkout-form hidden" novalidate>
+          <h3>Datos del comprador (Ficticios de prueba)</h3>
+          <div class="form-field">
+            <label for="chk-name">Nombre completo *</label>
+            <input type="text" id="chk-name" required placeholder="Ej: Matías Valdés">
+          </div>
+          <div class="form-field">
+            <label for="chk-email">Correo para entrega digital *</label>
+            <input type="email" id="chk-email" required placeholder="Ej: matias@ejemplo.cl">
+          </div>
+          <div class="form-field">
+            <label for="payment-method">Medio de pago (Simulación sin cobro real) *</label>
+            <select id="payment-method" required>
+              <option value="">Selecciona un medio de pago simulado...</option>
+              <option value="Transferencia bancaria (Simulación)">Transferencia bancaria (Simulación)</option>
+              <option value="Tarjeta de Débito (Simulación)">Tarjeta de Débito (Simulación)</option>
+              <option value="Tarjeta de Crédito (Simulación)">Tarjeta de Crédito (Simulación)</option>
+            </select>
+          </div>
+          <div class="form-field checkbox-field">
+            <input type="checkbox" id="chk-terms" required>
+            <label for="chk-terms">Acepto las condiciones de activación y confirmo que es una compra simulada sin cobro real *</label>
+          </div>
+          <div id="checkout-errors" class="form-feedback error-box hidden" role="alert"></div>
+          <button type="submit" id="checkout-submit-btn" class="btn-primary full-width">Confirmar pedido de prueba</button>
+        </form>
+
+        <!-- F08 Confirmación generada -->
+        <div id="checkout-confirmation" class="confirmation-box hidden" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/data-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
